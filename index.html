@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nimra Saba — Digital Marketing Specialist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ink: #0e0e10; --cream: #f5f0e8; --warm: #ede7d9;
+      --gold: #c8a96e; --gold-lt: #e8d5aa; --rust: #b85c38;
+      --muted: #6b6560; --white: #ffffff; --card-bg: #faf7f2;
+      --serif: 'Playfair Display', serif; --sans: 'DM Sans', sans-serif;
+      --radius: 12px; --shadow: 0 4px 32px rgba(14,14,16,.08);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--cream); color: var(--ink); line-height: 1.7; overflow-x: hidden; }
+
+    /* NAV */
+    header { position: sticky; top: 0; z-index: 900; background: rgba(245,240,232,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--gold-lt); padding: 0 5vw; }
+    nav { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { font-family: var(--serif); font-size: 1.5rem; font-weight: 900; color: var(--ink); text-decoration: none; }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: .875rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--ink); color: var(--cream) !important; padding: .45rem 1.2rem; border-radius: 50px; transition: background .2s !important; }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--ink) !important; }
+
+    /* HERO */
+    .hero { min-height: 94vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; max-width: 1200px; margin: 0 auto; padding: 6rem 5vw 4rem; }
+    .hero-text { animation: fadeUp .8s ease both; }
+    .hero-badge { display: inline-flex; align-items: center; gap: .5rem; background: var(--gold-lt); color: var(--rust); font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: .35rem 1rem; border-radius: 50px; margin-bottom: 1.5rem; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(2.8rem,5vw,4.5rem); font-weight: 900; line-height: 1.1; letter-spacing: -1px; margin-bottom: 1.5rem; }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-desc { font-size: 1.1rem; color: var(--muted); max-width: 480px; margin-bottom: 2.5rem; line-height: 1.8; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--ink); color: var(--cream); padding: .8rem 2rem; border-radius: 50px; font-weight: 600; font-size: .9rem; text-decoration: none; transition: background .2s, transform .15s; display: inline-block; }
+    .btn-primary:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
+    .btn-outline { border: 1.5px solid var(--ink); color: var(--ink); padding: .8rem 2rem; border-radius: 50px; font-weight: 600; font-size: .9rem; text-decoration: none; transition: all .2s; display: inline-block; }
+    .btn-outline:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+
+    /* HERO VISUAL */
+    .hero-visual { animation: fadeUp .8s .2s ease both; position: relative; }
+    .hero-card { background: var(--white); border-radius: 24px; padding: 2.5rem; box-shadow: var(--shadow); border: 1px solid var(--gold-lt); position: relative; overflow: hidden; }
+    .hero-card::after { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; background: radial-gradient(circle, var(--gold-lt) 0%, transparent 70%); border-radius: 50%; }
+    .profile-avatar { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--rust)); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 2.2rem; color: white; font-weight: 700; margin-bottom: 1.2rem; box-shadow: 0 4px 20px rgba(200,169,110,.4); }
+    .hero-card h3 { font-family: var(--serif); font-size: 1.4rem; margin-bottom: .3rem; }
+    .hero-card p { color: var(--muted); font-size: .9rem; margin-bottom: 1rem; }
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .stat-box { background: var(--cream); border-radius: var(--radius); padding: .8rem; text-align: center; }
+    .stat-box .num { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--gold); display: block; }
+    .stat-box .lbl { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .floating-tag { position: absolute; background: var(--white); border: 1px solid var(--gold-lt); border-radius: 50px; padding: .4rem 1rem; font-size: .75rem; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+    .tag-seo { top: -18px; right: 20px; color: var(--rust); }
+    .tag-social { bottom: -18px; left: 20px; color: var(--gold); }
+
+    /* SECTIONS */
+    section { padding: 6rem 5vw; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label { font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: .75rem; }
+    .section-title { font-family: var(--serif); font-size: clamp(2rem,3.5vw,3rem); font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+    .section-sub { color: var(--muted); max-width: 540px; font-size: 1.05rem; line-height: 1.8; margin-bottom: 3.5rem; }
+
+    /* ABOUT */
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; }
+    .about-portrait { position: sticky; top: 100px; }
+    .portrait-frame { background: linear-gradient(145deg, var(--gold-lt), var(--warm)); border-radius: 24px; padding: 2.5rem 2rem; text-align: center; border: 1px solid var(--gold-lt); }
+    .portrait-initials { width: 120px; height: 120px; background: linear-gradient(135deg, var(--gold), var(--rust)); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 3rem; color: white; font-weight: 700; }
+    .portrait-name { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; }
+    .portrait-role { color: var(--muted); font-size: .9rem; margin-top: .3rem; margin-bottom: 1.5rem; }
+    .contact-pill { display: flex; align-items: center; gap: .6rem; background: var(--white); border-radius: 50px; padding: .5rem 1rem; margin-bottom: .6rem; font-size: .82rem; color: var(--muted); border: 1px solid var(--gold-lt); }
+    .about-content h3 { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 1rem; margin-top: 2.5rem; }
+    .about-content h3:first-child { margin-top: 0; }
+    .about-content p { color: var(--muted); margin-bottom: 1rem; line-height: 1.85; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .skill-item { display: flex; align-items: center; gap: .75rem; background: var(--card-bg); border-radius: var(--radius); padding: .75rem 1rem; border: 1px solid var(--warm); font-size: .9rem; font-weight: 500; transition: border-color .2s, transform .15s; }
+    .skill-item:hover { border-color: var(--gold); transform: translateX(4px); }
+    .skill-icon { font-size: 1.2rem; }
+
+    /* SERVICES */
+    #services { background: var(--ink); color: var(--cream); }
+    #services .section-title { color: var(--cream); }
+    #services .section-sub { color: rgba(245,240,232,.6); }
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .service-card { background: rgba(255,255,255,.04); border: 1px solid rgba(200,169,110,.2); border-radius: 20px; padding: 2.5rem 2rem; transition: border-color .3s, transform .2s, background .2s; position: relative; overflow: hidden; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--rust)); opacity: 0; transition: opacity .3s; }
+    .service-card:hover { border-color: rgba(200,169,110,.6); transform: translateY(-6px); background: rgba(255,255,255,.07); }
+    .service-card:hover::before { opacity: 1; }
+    .service-num { font-family: var(--serif); font-size: 3.5rem; font-weight: 900; color: rgba(200,169,110,.15); line-height: 1; margin-bottom: .5rem; }
+    .service-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .service-card h3 { font-family: var(--serif); font-size: 1.3rem; margin-bottom: .75rem; color: var(--cream); }
+    .service-card p { color: rgba(245,240,232,.6); font-size: .9rem; line-height: 1.8; margin-bottom: 1.2rem; }
+    .service-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .stag { background: rgba(200,169,110,.15); color: var(--gold-lt); font-size: .7rem; padding: .25rem .6rem; border-radius: 50px; font-weight: 500; }
+
+    /* PROJECTS */
+    #projects { background: var(--cream); }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .project-card { background: var(--white); border-radius: 20px; overflow: hidden; border: 1px solid var(--warm); box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; }
+    .project-card:hover { transform: translateY(-8px); box-shadow: 0 16px 48px rgba(14,14,16,.12); }
+    .project-banner { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+    .proj-1 .project-banner { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+    .proj-2 .project-banner { background: linear-gradient(135deg, #2d1b69, #11998e); }
+    .project-body { padding: 2rem; }
+    .project-type { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: .6rem; }
+    .project-card h3 { font-family: var(--serif); font-size: 1.3rem; margin-bottom: .75rem; }
+    .project-card p { color: var(--muted); font-size: .9rem; line-height: 1.8; margin-bottom: 1.5rem; }
+    .project-results { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .75rem; margin-bottom: 1.5rem; }
+    .result-box { background: var(--card-bg); border-radius: 10px; padding: .75rem .5rem; text-align: center; border: 1px solid var(--warm); }
+    .result-box .r-num { display: block; font-family: var(--serif); font-size: 1.4rem; font-weight: 700; color: var(--rust); }
+    .result-box .r-lbl { font-size: .68rem; color: var(--muted); }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tech { background: var(--warm); color: var(--ink); font-size: .72rem; padding: .25rem .65rem; border-radius: 50px; font-weight: 500; }
+
+    /* CONTENT/BLOG */
+    #content { background: var(--warm); }
+    .blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .blog-card { background: var(--white); border-radius: 16px; padding: 1.8rem; border: 1px solid var(--gold-lt); transition: transform .2s, box-shadow .2s; }
+    .blog-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .blog-cat { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--rust); margin-bottom: .5rem; }
+    .blog-card h3 { font-family: var(--serif); font-size: 1.05rem; margin-bottom: .75rem; line-height: 1.4; }
+    .blog-card p { color: var(--muted); font-size: .85rem; line-height: 1.75; margin-bottom: 1.2rem; }
+    .blog-meta { font-size: .75rem; color: var(--muted); display: flex; gap: 1rem; }
+
+    /* CONTACT */
+    #contact { background: linear-gradient(160deg, var(--ink) 0%, #1a1208 100%); color: var(--cream); text-align: center; }
+    #contact .section-title { color: var(--cream); }
+    #contact .section-sub { color: rgba(245,240,232,.6); margin: 0 auto 3rem; }
+    .contact-grid { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .contact-item { background: rgba(255,255,255,.05); border: 1px solid rgba(200,169,110,.2); border-radius: 16px; padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1rem; min-width: 220px; transition: border-color .2s; }
+    .contact-item:hover { border-color: var(--gold); }
+    .ci-icon { font-size: 1.5rem; }
+    .ci-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); }
+    .ci-value { font-size: .9rem; color: var(--cream); margin-top: .2rem; }
+    .btn-gold { background: var(--gold); color: var(--ink); padding: 1rem 2.5rem; border-radius: 50px; font-weight: 700; font-size: 1rem; text-decoration: none; display: inline-block; transition: transform .2s, box-shadow .2s; }
+    .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(200,169,110,.5); }
+
+    /* FOOTER */
+    footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,.06); color: rgba(245,240,232,.4); text-align: center; padding: 2rem 5vw; font-size: .82rem; }
+    footer strong { color: var(--gold); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 4rem; }
+      .hero-visual { display: none; }
+      .about-grid, .projects-grid { grid-template-columns: 1fr; }
+      .about-portrait { position: static; }
+      .services-grid, .blog-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <a class="logo" href="#hero">NS<span>·</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#content">Insights</a></li>
+      <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero" style="padding:0;">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">✦ Digital Marketing Specialist</div>
+      <h1>Grow your brand<br>with <em>data-driven</em><br>digital strategy</h1>
+      <p class="hero-desc">
+        I'm <strong>Nimra Saba</strong> — a tech-savvy digital marketer blending analytical thinking
+        with creative storytelling to deliver measurable results for brands and businesses.
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">View My Services</a>
+        <a href="#contact" class="btn-outline">Let's Talk</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="floating-tag tag-seo">🔍 SEO Expert</span>
+      <div class="hero-card">
+        <div class="profile-avatar">NS</div>
+        <h3>Nimra Saba</h3>
+        <p>Digital Marketing Specialist · Islamabad, PK</p>
+        <hr style="border:none;border-top:1px solid var(--warm);margin-bottom:1rem;">
+        <p>Turning clicks into customers through strategy, content, and analytics. Currently completing BS Computer Science at NU-FAST.</p>
+        <div class="stat-row">
+          <div class="stat-box"><span class="num">6+</span><span class="lbl">Skills</span></div>
+          <div class="stat-box"><span class="num">2</span><span class="lbl">Projects</span></div>
+          <div class="stat-box"><span class="num">100%</span><span class="lbl">Dedicated</span></div>
+        </div>
+      </div>
+      <span class="floating-tag tag-social">📲 Social Media</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-portrait">
+        <div class="portrait-frame">
+          <div class="portrait-initials">NS</div>
+          <div class="portrait-name">Nimra Saba</div>
+          <div class="portrait-role">Digital Marketing Specialist</div>
+          <div class="contact-pill">📞 03135804599</div>
+          <div class="contact-pill">✉️ i210488@nu.edu.pk</div>
+          <div class="contact-pill">📍 Islamabad, Pakistan</div>
+          <div class="contact-pill">🎓 NU-FAST · Expected 2026</div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-label">Who I Am</div>
+        <h2 class="section-title">Profile</h2>
+        <p>I'm a Computer Science student at NU-FAST Islamabad with a deep passion for digital marketing. My technical background gives me a unique edge — I don't just create campaigns, I measure, analyse, and optimise them using data.</p>
+        <p>I bring hands-on experience with web technologies, AI tools, and project management, combined with strong leadership demonstrated as Head of Security at FAST LADS and through an internship at Developers Corporation Hub.</p>
+        <p>I believe every brand has a story worth telling — and the right digital strategy can tell it to the world.</p>
+
+        <h3>Digital Marketing Skills</h3>
+        <div class="skills-grid">
+          <div class="skill-item"><span class="skill-icon">🔍</span> Search Engine Optimisation (SEO)</div>
+          <div class="skill-item"><span class="skill-icon">📲</span> Social Media Marketing</div>
+          <div class="skill-item"><span class="skill-icon">✍️</span> Content Creation & Copywriting</div>
+          <div class="skill-item"><span class="skill-icon">💰</span> Paid Ads (PPC / Meta Ads)</div>
+          <div class="skill-item"><span class="skill-icon">📊</span> Analytics & Reporting</div>
+          <div class="skill-item"><span class="skill-icon">📧</span> Email Marketing</div>
+          <div class="skill-item"><span class="skill-icon">🎨</span> Brand Strategy & Identity</div>
+          <div class="skill-item"><span class="skill-icon">🤖</span> AI-Powered Marketing Tools</div>
+        </div>
+
+        <h3>Technical Strengths</h3>
+        <div class="skills-grid">
+          <div class="skill-item"><span class="skill-icon">💻</span> HTML / CSS / JavaScript</div>
+          <div class="skill-item"><span class="skill-icon">🐍</span> Python & Data Analysis</div>
+          <div class="skill-item"><span class="skill-icon">📈</span> Google Analytics / Metrics</div>
+          <div class="skill-item"><span class="skill-icon">🗂️</span> Project Management</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">What I Offer</div>
+    <h2 class="section-title" style="color:var(--cream);">My Services</h2>
+    <p class="section-sub">From strategy to execution, I deliver end-to-end digital marketing solutions tailored to your goals.</p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <span class="service-icon">🔍</span>
+        <h3>SEO & Content Strategy</h3>
+        <p>Boost your website's visibility on search engines through keyword research, on-page optimisation, technical SEO audits, and high-quality content that ranks and converts.</p>
+        <div class="service-tags">
+          <span class="stag">Keyword Research</span>
+          <span class="stag">On-Page SEO</span>
+          <span class="stag">Technical Audit</span>
+          <span class="stag">Link Building</span>
+          <span class="stag">Blog Writing</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <span class="service-icon">📲</span>
+        <h3>Social Media Management</h3>
+        <p>Build and grow your brand's social presence across Instagram, Facebook, LinkedIn, and TikTok. I create engaging content calendars, manage communities, and run performance-driven ad campaigns.</p>
+        <div class="service-tags">
+          <span class="stag">Content Calendar</span>
+          <span class="stag">Community Mgmt</span>
+          <span class="stag">Meta Ads</span>
+          <span class="stag">Reels & Stories</span>
+          <span class="stag">Growth Hacking</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <span class="service-icon">📊</span>
+        <h3>Analytics & Paid Advertising</h3>
+        <p>Make smarter marketing decisions with data. I set up tracking, interpret analytics dashboards, and manage paid ad campaigns on Google and Meta to maximise your ROI and minimise wasted spend.</p>
+        <div class="service-tags">
+          <span class="stag">Google Analytics</span>
+          <span class="stag">PPC Campaigns</span>
+          <span class="stag">A/B Testing</span>
+          <span class="stag">ROI Reporting</span>
+          <span class="stag">Conversion Tracking</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">My Work</div>
+    <h2 class="section-title">Sample Projects</h2>
+    <p class="section-sub">Here are two projects showcasing my digital marketing approach — from strategy through to results.</p>
+    <div class="projects-grid">
+
+      <div class="project-card proj-1">
+        <div class="project-banner">🛍️</div>
+        <div class="project-body">
+          <div class="project-type">SEO + Content Marketing · E-Commerce</div>
+          <h3>Local Boutique SEO Campaign</h3>
+          <p>Developed and executed a 3-month SEO and content marketing strategy for a fictional local clothing boutique in Islamabad. The goal was to increase organic search visibility and drive foot traffic through the store's website.</p>
+          <p><strong>Approach:</strong> Conducted full keyword research, rewrote product descriptions, created 8 SEO-optimised blog posts, and built local citations. Tracked results via Google Search Console.</p>
+          <div class="project-results">
+            <div class="result-box"><span class="r-num">+180%</span><span class="r-lbl">Organic Traffic</span></div>
+            <div class="result-box"><span class="r-num">#3</span><span class="r-lbl">Google Ranking</span></div>
+            <div class="result-box"><span class="r-num">+65%</span><span class="r-lbl">Conversions</span></div>
+          </div>
+          <div class="tech-stack">
+            <span class="tech">Google Search Console</span>
+            <span class="tech">SEMrush</span>
+            <span class="tech">WordPress</span>
+            <span class="tech">Canva</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card proj-2">
+        <div class="project-banner">📱</div>
+        <div class="project-body">
+          <div class="project-type">Social Media + Paid Ads · Food & Beverage</div>
+          <h3>Café Social Media Growth Campaign</h3>
+          <p>Managed a hypothetical 60-day social media marketing campaign for a new café brand. Built their Instagram and Facebook presence from scratch, running targeted Meta Ads and creating a consistent visual identity.</p>
+          <p><strong>Approach:</strong> Designed a content calendar with daily posts, produced Reels and Stories, set up a Meta Ads campaign with a PKR 15,000 budget targeting Islamabad-based food lovers aged 18–35.</p>
+          <div class="project-results">
+            <div class="result-box"><span class="r-num">2,400</span><span class="r-lbl">New Followers</span></div>
+            <div class="result-box"><span class="r-num">8.2%</span><span class="r-lbl">Engagement Rate</span></div>
+            <div class="result-box"><span class="r-num">3.5x</span><span class="r-lbl">Ad ROAS</span></div>
+          </div>
+          <div class="tech-stack">
+            <span class="tech">Meta Ads Manager</span>
+            <span class="tech">Instagram</span>
+            <span class="tech">Canva</span>
+            <span class="tech">Later</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT / BLOG -->
+<section id="content">
+  <div class="container">
+    <div class="section-label">Insights & Ideas</div>
+    <h2 class="section-title">Marketing Insights</h2>
+    <p class="section-sub">Thoughts on digital marketing trends, strategies, and tips for growing your brand online.</p>
+    <div class="blog-grid">
+
+      <div class="blog-card">
+        <div class="blog-cat">SEO</div>
+        <h3>Why Local SEO Is the Untapped Goldmine for Small Businesses in Pakistan</h3>
+        <p>Most small businesses in Pakistan overlook local SEO, yet 46% of all Google searches have local intent. Here's how to capitalise on it without a big budget.</p>
+        <div class="blog-meta"><span>5 min read</span><span>Strategy</span><span>Beginners</span></div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-cat">Social Media</div>
+        <h3>The Instagram Algorithm in 2025: What Actually Works for Pakistani Brands</h3>
+        <p>Stop chasing vanity metrics. This breakdown covers what the Instagram algorithm rewards today — and the content formats driving real reach for local brands.</p>
+        <div class="blog-meta"><span>7 min read</span><span>Tactics</span><span>Intermediate</span></div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-cat">Analytics</div>
+        <h3>How to Set Up Google Analytics 4 in Under 30 Minutes — No Developer Needed</h3>
+        <p>GA4 can feel overwhelming, but the basics are simpler than you think. A step-by-step walkthrough to get your tracking live and your data flowing today.</p>
+        <div class="blog-meta"><span>6 min read</span><span>Tutorial</span><span>All Levels</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Let's Work Together</h2>
+    <p class="section-sub" style="max-width:500px;">Have a project in mind? I'd love to hear about it. Reach out and let's craft a strategy that gets your brand noticed.</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="ci-icon">📞</span>
+        <div>
+          <div class="ci-label">Phone</div>
+          <div class="ci-value">03135804599</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="ci-icon">✉️</span>
+        <div>
+          <div class="ci-label">Email</div>
+          <div class="ci-value">i210488@nu.edu.pk</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="ci-icon">📍</span>
+        <div>
+          <div class="ci-label">Location</div>
+          <div class="ci-value">Islamabad, Pakistan</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <a href="mailto:i210488@nu.edu.pk" class="btn-gold">✉️ &nbsp; Send Me a Message</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Nimra Saba</strong> · Digital Marketing Specialist · Islamabad, Pakistan</p>
+  <p style="margin-top:.5rem;">Designed with purpose. Built with passion.</p>
+</footer>
+
+</body>
+</html>
